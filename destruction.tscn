@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://boa3fqjewwchu"]
+
+[ext_resource type="Script" uid="uid://dtidk0gfpad2a" path="res://destruction.gd" id="1_w44a0"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0r2bx"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 21.0
+spread = 180.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+
+[node name="Destruction" type="Node2D" unique_id=60254143]
+script = ExtResource("1_w44a0")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1469641554]
+amount = 64
+lifetime = 0.5
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_0r2bx")
+
+[node name="FreeTimer" type="Timer" parent="." unique_id=1206680168]
+wait_time = 0.5
+one_shot = true
+autostart = true

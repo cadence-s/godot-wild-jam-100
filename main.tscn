@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://bgvgy45dkei00"]
+
+[ext_resource type="Script" uid="uid://nwvqdua8s1um" path="res://player.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://fkxa2r55fh2g" path="res://world.gd" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://vlqukvw5oblf" path="res://icon.svg" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://ds3sfbkf08b56" path="res://beyblade.png" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://clyil3ygfwitt" path="res://level.gd" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://qvwdp5fwmeb1" path="res://enemy.tscn" id="3_lquwl"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_txhsq"]
+normal = Vector2(1, 0)
+distance = 160.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_83mgj"]
+normal = Vector2(-1, 0)
+distance = -480.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0xm2m"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -100.0
+linear_accel_max = -100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
+radius = 32.0
+
+[node name="Main" type="Node" unique_id=938025686]
+
+[node name="World" type="Node2D" parent="." unique_id=1746163384]
+script = ExtResource("1_1bvp3")
+
+[node name="HitstopTimer" type="Timer" parent="World" unique_id=380296502]
+process_mode = 3
+
+[node name="Background" type="TextureRect" parent="World" unique_id=468070288]
+modulate = Color(1, 1, 1, 0.039215688)
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 644.0
+offset_bottom = 364.0
+texture = ExtResource("1_h2yge")
+flip_v = true
+
+[node name="LeftWall" type="StaticBody2D" parent="World" unique_id=867210254]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall" unique_id=1218721455]
+shape = SubResource("WorldBoundaryShape2D_txhsq")
+
+[node name="RightWall" type="StaticBody2D" parent="World" unique_id=700123805]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall" unique_id=1237358383]
+shape = SubResource("WorldBoundaryShape2D_83mgj")
+
+[node name="Level" type="Node2D" parent="World" unique_id=2021371568]
+position = Vector2(320, 0)
+script = ExtResource("2_lquwl")
+
+[node name="Enemy" parent="World/Level" unique_id=423931347 instance=ExtResource("3_lquwl")]
+position = Vector2(80, -100)
+
+[node name="Enemy2" parent="World/Level" unique_id=538734283 instance=ExtResource("3_lquwl")]
+position = Vector2(-48, -116)
+
+[node name="Enemy3" parent="World/Level" unique_id=397700406 instance=ExtResource("3_lquwl")]
+position = Vector2(14, -52)
+
+[node name="Enemy4" parent="World/Level" unique_id=710361290 instance=ExtResource("3_lquwl")]
+position = Vector2(64, -245)
+
+[node name="Enemy5" parent="World/Level" unique_id=197326277 instance=ExtResource("3_lquwl")]
+position = Vector2(-111, -310)
+
+[node name="Enemy6" parent="World/Level" unique_id=558751959 instance=ExtResource("3_lquwl")]
+position = Vector2(-2, -412)
+
+[node name="Enemy7" parent="World/Level" unique_id=639646846 instance=ExtResource("3_lquwl")]
+position = Vector2(-66, -462)
+
+[node name="Enemy8" parent="World/Level" unique_id=1011557903 instance=ExtResource("3_lquwl")]
+position = Vector2(20, -600)
+
+[node name="Enemy9" parent="World/Level" unique_id=374247644 instance=ExtResource("3_lquwl")]
+position = Vector2(90, -526)
+
+[node name="Enemy10" parent="World/Level" unique_id=1106128029 instance=ExtResource("3_lquwl")]
+position = Vector2(-92, -212)
+
+[node name="Enemy11" parent="World/Level" unique_id=2087586215 instance=ExtResource("3_lquwl")]
+position = Vector2(-100, -630)
+
+[node name="Enemy12" parent="World/Level" unique_id=615700440 instance=ExtResource("3_lquwl")]
+position = Vector2(-30, -700)
+
+[node name="Enemy13" parent="World/Level" unique_id=321697281 instance=ExtResource("3_lquwl")]
+position = Vector2(67, -790)
+
+[node name="Player" type="CharacterBody2D" parent="World" unique_id=959770316]
+position = Vector2(320, 324)
+collision_layer = 2
+motion_mode = 1
+platform_floor_layers = 4294901760
+script = ExtResource("1_0xm2m")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="World/Player" unique_id=734620816]
+amount = 64
+process_material = SubResource("ParticleProcessMaterial_0xm2m")
+
+[node name="Beyblade" type="Sprite2D" parent="World/Player" unique_id=17968376]
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Player" unique_id=1284736840]
+shape = SubResource("CircleShape2D_ig7tw")
+
+[node name="UI" type="Control" parent="." unique_id=1477034704]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftPanel" type="PanelContainer" parent="UI" unique_id=984685026]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 160.0
+grow_vertical = 2
+
+[node name="RightPanel" type="PanelContainer" parent="UI" unique_id=1325837461]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+grow_horizontal = 0
+grow_vertical = 2
