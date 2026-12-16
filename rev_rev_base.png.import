@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds3sfbkf08b56"
-path="res://.godot/imported/beyblade.png-b138a45849043097abd6503d4cce145e.ctex"
+uid="uid://4ld3expjdgyy"
+path="res://.godot/imported/rev_rev_base.png-05b35318d1cda2d2d8b9b4b6b79f85c3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://beyblade.png"
-dest_files=["res://.godot/imported/beyblade.png-b138a45849043097abd6503d4cce145e.ctex"]
+source_file="res://rev_rev_base.png"
+dest_files=["res://.godot/imported/rev_rev_base.png-05b35318d1cda2d2d8b9b4b6b79f85c3.ctex"]
 
 [params]
 

@@ -6,6 +6,13 @@ func _ready() -> void:
 	Globals.world = self
 
 
+func reset() -> void:
+	var new_world: World = load(scene_file_path).instantiate()
+	Globals.world = new_world
+	queue_free()
+	add_sibling.call_deferred(new_world)
+
+
 func do_hitstop(length: float) -> void:
 	get_tree().paused = true
 	$HitstopTimer.start(length)

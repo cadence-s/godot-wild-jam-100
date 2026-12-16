@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://p113gxx4ymsr"]
+
+[ext_resource type="Script" uid="uid://fkxa2r55fh2g" path="res://world.gd" id="1_036b0"]
+[ext_resource type="Texture2D" uid="uid://vlqukvw5oblf" path="res://icon.svg" id="2_dwbse"]
+[ext_resource type="Script" uid="uid://clyil3ygfwitt" path="res://level.gd" id="3_pkg7o"]
+[ext_resource type="PackedScene" uid="uid://qvwdp5fwmeb1" path="res://enemy.tscn" id="4_036b0"]
+[ext_resource type="PackedScene" uid="uid://bibeiacujixht" path="res://player.tscn" id="4_aqk2v"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_txhsq"]
+distance = -240.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_83mgj"]
+normal = Vector2(0, 1)
+
+[node name="World" type="Node2D" unique_id=1429213841]
+script = ExtResource("1_036b0")
+
+[node name="HitstopTimer" type="Timer" parent="." unique_id=1143535935]
+process_mode = 3
+
+[node name="Background" type="TextureRect" parent="." unique_id=657616253]
+modulate = Color(1, 1, 1, 0.039215688)
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 644.0
+offset_bottom = 364.0
+texture = ExtResource("2_dwbse")
+flip_v = true
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=592630419]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1503537298]
+shape = SubResource("WorldBoundaryShape2D_txhsq")
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=1661359779]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=1149532847]
+shape = SubResource("WorldBoundaryShape2D_83mgj")
+
+[node name="Level" type="Node2D" parent="." unique_id=255624022]
+position = Vector2(0, 120)
+script = ExtResource("3_pkg7o")
+
+[node name="Enemy" parent="Level" unique_id=423931347 instance=ExtResource("4_036b0")]
+position = Vector2(-154, -61)
+
+[node name="Enemy13" parent="Level" unique_id=323856777 instance=ExtResource("4_036b0")]
+position = Vector2(-76, 50)
+
+[node name="Enemy2" parent="Level" unique_id=1309561645 instance=ExtResource("4_036b0")]
+position = Vector2(-265, 27)
+
+[node name="Enemy3" parent="Level" unique_id=539945593 instance=ExtResource("4_036b0")]
+position = Vector2(-510, -68)
+
+[node name="Enemy4" parent="Level" unique_id=1831265866 instance=ExtResource("4_036b0")]
+position = Vector2(-448, 5)
+
+[node name="Enemy12" parent="Level" unique_id=1992363674 instance=ExtResource("4_036b0")]
+position = Vector2(-346, 95)
+
+[node name="Enemy5" parent="Level" unique_id=1490790343 instance=ExtResource("4_036b0")]
+position = Vector2(-617, 83)
+
+[node name="Enemy6" parent="Level" unique_id=1321290141 instance=ExtResource("4_036b0")]
+position = Vector2(-887, -85)
+
+[node name="Enemy7" parent="Level" unique_id=1110510319 instance=ExtResource("4_036b0")]
+position = Vector2(-847, 30)
+
+[node name="Enemy8" parent="Level" unique_id=1345521490 instance=ExtResource("4_036b0")]
+position = Vector2(-1026, 96)
+
+[node name="Enemy9" parent="Level" unique_id=1986189354 instance=ExtResource("4_036b0")]
+position = Vector2(-1244, -59)
+
+[node name="Enemy14" parent="Level" unique_id=300310957 instance=ExtResource("4_036b0")]
+position = Vector2(-1436, 29)
+
+[node name="Enemy10" parent="Level" unique_id=1520215727 instance=ExtResource("4_036b0")]
+position = Vector2(-1128, 16)
+
+[node name="Enemy11" parent="Level" unique_id=1244407245 instance=ExtResource("4_036b0")]
+position = Vector2(-685, -27)
+
+[node name="Player" parent="." unique_id=216430527 instance=ExtResource("4_aqk2v")]
+position = Vector2(600, 120)

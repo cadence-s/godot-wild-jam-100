@@ -1,10 +1,16 @@
 extends Area2D
 
 
+@export var damage := 1.0
+
 @export var destruction_scene: PackedScene
 
 
 func _on_body_entered(body: Player) -> void:
+	var player_died := body.take_damage(damage)
+	if player_died:
+		return
+	
 	Globals.world.do_hitstop(0.02)
 	
 	# screenshake
