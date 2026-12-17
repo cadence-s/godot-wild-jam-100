@@ -2,6 +2,9 @@ class_name World
 extends Node2D
 
 
+@onready var level: Level = $Level
+
+
 func _ready() -> void:
 	Globals.world = self
 

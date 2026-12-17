@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://nwvqdua8s1um" path="res://player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://6fcfbivg61mc" path="res://Assets/Character/Moving.png" id="2_onrkg"]
 [ext_resource type="Texture2D" uid="uid://blflihisu6q6s" path="res://Assets/dust clouds.png" id="2_sweqy"]
+[ext_resource type="Texture2D" uid="uid://dfytglvxikr8b" path="res://Assets/Character/Boosting.png" id="3_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://co0b4k4ilpayh" path="res://Assets/Character/BankLeft.png" id="3_hqtel"]
 [ext_resource type="Texture2D" uid="uid://ddjpcwmnxws4b" path="res://Assets/Character/BankRight.png" id="4_sweqy"]
 
@@ -28,6 +29,22 @@ initial_velocity_min = 100.0
 initial_velocity_max = 200.0
 gravity = Vector3(0, 0, 0)
 anim_offset_max = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_606se"]
+atlas = ExtResource("3_2hs0m")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1c27"]
+atlas = ExtResource("3_2hs0m")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_op7ga"]
+atlas = ExtResource("3_2hs0m")
+region = Rect2(0, 72, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q13i1"]
+atlas = ExtResource("3_2hs0m")
+region = Rect2(72, 72, 72, 72)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
 atlas = ExtResource("2_onrkg")
@@ -79,6 +96,23 @@ region = Rect2(72, 72, 72, 72)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1bvp3"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_606se")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1c27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_op7ga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q13i1")
+}],
+"loop": 1,
+"name": &"boost",
+"speed": 15.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i3pqv")
