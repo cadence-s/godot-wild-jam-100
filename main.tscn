@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://p113gxx4ymsr" path="res://world.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bsadli7gyurb8" path="res://ui.gd" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://xmljjvpq87e1" path="res://Assets/Durability Icon.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://de6wd4lfgtdse" path="res://Assets/Attack Icon.png" id="4_lquwl"]
+[ext_resource type="Texture2D" uid="uid://u182tbl5rexs" path="res://Assets/Boost Icon.png" id="5_7mycd"]
 
 [node name="Main" type="Node" unique_id=938025686]
 
@@ -18,17 +21,130 @@ mouse_filter = 2
 script = ExtResource("2_0xm2m")
 
 [node name="PanelContainer" type="PanelContainer" parent="UI" unique_id=1057231603]
-custom_minimum_size = Vector2(0, 120)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -120.0
+offset_top = -48.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="DurabilityBar" type="ProgressBar" parent="UI/PanelContainer" unique_id=516707056]
+[node name="MarginContainer" type="MarginContainer" parent="UI/PanelContainer" unique_id=1280983103]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/PanelContainer/MarginContainer" unique_id=1110326678]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Power" type="HBoxContainer" parent="UI/PanelContainer/MarginContainer/HBoxContainer" unique_id=667951965]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="PowerIcon" type="TextureRect" parent="UI/PanelContainer/MarginContainer/HBoxContainer/Power" unique_id=1585010486]
+layout_mode = 2
+texture = ExtResource("4_lquwl")
+stretch_mode = 4
+
+[node name="PowerLabel" type="Label" parent="UI/PanelContainer/MarginContainer/HBoxContainer/Power" unique_id=476969681]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+text = "50"
+horizontal_alignment = 1
+
+[node name="Durability" type="HBoxContainer" parent="UI/PanelContainer/MarginContainer/HBoxContainer" unique_id=531930618]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="DurabilityIcon" type="TextureRect" parent="UI/PanelContainer/MarginContainer/HBoxContainer/Durability" unique_id=230939074]
+layout_mode = 2
+texture = ExtResource("3_h2yge")
+stretch_mode = 4
+
+[node name="DurabilityBar" type="ProgressBar" parent="UI/PanelContainer/MarginContainer/HBoxContainer/Durability" unique_id=516707056]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 120.0
 value = 100.0
+show_percentage = false
+
+[node name="DurabilityLabel" type="Label" parent="UI/PanelContainer/MarginContainer/HBoxContainer/Durability/DurabilityBar" unique_id=1486638138]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "100/120"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Boost" type="HBoxContainer" parent="UI/PanelContainer/MarginContainer/HBoxContainer" unique_id=60359661]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="BoostIcon" type="TextureRect" parent="UI/PanelContainer/MarginContainer/HBoxContainer/Boost" unique_id=1233197322]
+layout_mode = 2
+texture = ExtResource("5_7mycd")
+stretch_mode = 4
+
+[node name="BoostBar" type="ProgressBar" parent="UI/PanelContainer/MarginContainer/HBoxContainer/Boost" unique_id=455311644]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 80.0
+value = 69.0
+show_percentage = false
+
+[node name="BoostLabel" type="Label" parent="UI/PanelContainer/MarginContainer/HBoxContainer/Boost/BoostBar" unique_id=1878683522]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "69/80"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Currency" type="HBoxContainer" parent="UI/PanelContainer/MarginContainer/HBoxContainer" unique_id=1190281899]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="PLACEHOLDER" type="Label" parent="UI/PanelContainer/MarginContainer/HBoxContainer/Currency" unique_id=1354652962]
+layout_mode = 2
+text = "$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CurrencyLabel" type="Label" parent="UI/PanelContainer/MarginContainer/HBoxContainer/Currency" unique_id=75609896]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "350"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="UI/PanelContainer/MarginContainer/HBoxContainer" unique_id=1012324742]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "Stats
+Stats
+Stats"
+horizontal_alignment = 1
+vertical_alignment = 1

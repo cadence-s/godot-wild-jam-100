@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bibeiacujixht" path="res://player.tscn" id="4_aqk2v"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_txhsq"]
-distance = -240.0
+distance = -308.0
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_83mgj"]
 normal = Vector2(0, 1)
@@ -38,7 +38,7 @@ shape = SubResource("WorldBoundaryShape2D_txhsq")
 shape = SubResource("WorldBoundaryShape2D_83mgj")
 
 [node name="Level" type="Node2D" parent="." unique_id=255624022]
-position = Vector2(0, 120)
+position = Vector2(0, 140)
 script = ExtResource("3_pkg7o")
 
 [node name="Enemy" parent="Level" unique_id=423931347 instance=ExtResource("4_036b0")]
@@ -84,4 +84,4 @@ position = Vector2(-1128, 16)
 position = Vector2(-685, -27)
 
 [node name="Player" parent="." unique_id=216430527 instance=ExtResource("4_aqk2v")]
-position = Vector2(600, 120)
+position = Vector2(600, 140)
